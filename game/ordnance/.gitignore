@@ -1,0 +1,3 @@
+# Verification output is for local inspection only.
+.qa/*.png
+.qa/*.txt

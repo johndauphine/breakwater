@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08151a">
+<title>$GODOT_PROJECT_NAME</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e1b20'/%3E%3Cpath fill='%23ffb341' d='M4 47l13-30h10L14 47zm17 0 13-30h10L31 47zm17 0 13-30h10L48 47z'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html,body,canvas{margin:0;height:100%;width:100%;background:#081317;overflow:hidden;display:block;color:#f4f2e7;touch-action:none;outline:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 76% 28%,#263e46,#101f26 54%,#040b0e)}
+section{width:min(74vw,540px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:12px 'Consolas',monospace;letter-spacing:1.5px}
+i{display:block;width:10px;height:22px;transform:skew(-24deg);margin-left:5px;background:#ffb341;box-shadow:15px 0 #ffb341,30px 0 #ffb341}
+h1{font:900 clamp(30px,9vw,72px)/1 'Arial Narrow',Arial,sans-serif;letter-spacing:-.04em;margin:36px 0}
+#track{height:3px;background:#435158;margin:0 0 18px}
+#bar{height:100%;width:2%;background:#ffb341;transition:width .19s}
+footer{color:#bdcccf;line-height:1.6}
+#number{color:#ffb341}
+#problem{font:16px/1.6 Arial,sans-serif;color:#ffcf9c}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="Breakwater. Press Enter to deploy, WASD to move and P to pause."></canvas>
+<div id="load">
+<section>
+<header><i></i><span>NORTH ATLANTIC &nbsp; / &nbsp; 07</span></header>
+<h1>BREAKWATER</h1>
+<div id="track"><div id="bar"></div></div>
+<footer role="status"><span id="task">LOADING MISSION</span><span id="number">0%</span></footer>
+<div id="problem"></div>
+<noscript>Enable JavaScript to run this WebGL game.</noscript>
+</section>
+</div>
+<script src="$GODOT_URL"></script>
+<script>
+const config=$GODOT_CONFIG;
+const canvas=document.getElementById('canvas');
+const el=id=>document.getElementById(id);
+let ready=false, failed=false;
+function problem(e){
+    if(ready)return;
+    failed=true;
+    el('task').textContent='STARTUP INTERRUPTED';
+    el('problem').textContent=String(e);
+}
+function complete(){
+    if(failed||ready)return;
+    ready=true;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>el('load')?.remove()));
+}
+function progress(ratio){
+    const n=Math.floor(Math.min(1,ratio)*100);
+    if(el('bar')) {
+        el('bar').style.width=n+'%';
+        el('number').textContent=n+'%';
+        if(n>=99)el('task').textContent='PREPARING TERRAIN AND SHADERS';
+    }
+}
+window.bwCapture=()=>{
+    if(document.pointerLockElement===canvas || !document.hasFocus())return;
+    canvas.focus({preventScroll:true});
+    try{const lock=canvas.requestPointerLock();if(lock)lock.catch(()=>{});}catch(e){}
+};
+window.bwRelease=()=>{if(document.pointerLockElement===canvas)document.exitPointerLock()};
+canvas.addEventListener('contextmenu',event=>event.preventDefault());
+if(location.protocol==='file:')problem('Open Play Breakwater.cmd in the project folder to start the local server.');
+else if(typeof Engine==='undefined')problem('Game engine file is missing. Reload the page or verify the web build.');
+else {
+    const missing=Engine.getMissingFeatures({threads:false});
+    if(missing.length)problem('This game needs '+missing.join(', ')+'. Try a desktop browser with hardware acceleration.');
+    else {
+        const engine=new Engine(config);
+        engine.startGame({
+            canvas:canvas,
+            onProgress:(current,total)=>{if(total>0)progress(current/total)},
+            onPrint:line=>{console.log(line);if(String(line).includes('BREAKWATER READY'))complete()},
+            onPrintError:line=>{console.error(line);if(/SCRIPT ERROR|Failed to load resource/.test(line))problem(line)}
+        }).then(()=>{progress(1);setTimeout(complete,16000)},problem);
+    }
+}
+</script>
+</body>
+</html>

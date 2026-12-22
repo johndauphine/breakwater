@@ -1,0 +1,58 @@
+# BREAKWATER
+
+A single-player tactical FPS built for desktop browsers in Godot 4.8. The mission takes place on a fictional North Atlantic radar pier. You have one VX-4 carbine, two fragmentation grenades and a three-stage objective.
+
+![High setting in-engine view, HUD hidden](Breakwater-preview.png)
+
+## Play after cloning
+
+The root [index.html](index.html) contains the complete game, including the engine, graphics and sound. It runs in a recent desktop browser with WebGL 2 and hardware acceleration. Playing requires no build, Godot installation, additional game downloads or Git LFS.
+
+1. Clone the repository and open its folder. On Windows double-click **Play Breakwater.cmd**. On macOS or Linux with Python 3, run `python3 serve.py --open` in the repository root. The launcher opens [the local game](http://127.0.0.1:8732/index.html). Leave the console open until you finish.
+2. To play without Python, open the root **index.html** directly in Edge or Chrome. Local file restrictions vary by browser. If startup stalls, use the launcher or any local HTTP server. The Windows launcher falls back to opening the HTML file when Python is unavailable.
+3. Choose your graphics setting, difficulty and mouse speed. Click **Deploy**. Click once inside the view if the pointer has not been captured.
+4. Clear five guards, then move up to the illuminated terminal at building 07. Hold **E** until the download finishes. Reinforcements enter from the pier. Reach the green smoke at the waterfront to extract. The second squad can be evaded.
+
+The included server binds only to the local loopback interface. Run `python serve.py --port 8733 --open` to use a different port. The server exposes only the game files.
+
+## Controls
+
+| Action | Input |
+|---|---|
+| Move and look | WASD and mouse. Arrow keys also turn the camera. |
+| Fire or aim through optic | Hold left or right mouse button |
+| Reload | R. An empty magazine also starts a reload. |
+| Sprint | Hold Shift while moving forward |
+| Crouch or slide | Hold C or Ctrl. Start during a sprint to slide. |
+| Jump | Space |
+| Throw a frag grenade | G |
+| Use relay | Hold E at the terminal |
+| Pause | P or Escape. Click Resume to recapture the mouse. |
+| Show performance readout | F3 when the browser forwards this key |
+
+Shots to the helmet are lethal. Red fuel drums explode once. Solid cover limits blast damage. Take cover for several seconds to regain health. Walk past fallen guards to recover ammunition once the reserve has room for a magazine. The relay restores health and ammunition reserves. Your own explosions hurt you but leave at least one health point.
+
+Choose **High** for the sharpest picture, **Balanced** for the default settings, or **Performance** to lower rendering cost. The game remembers options in the current browser profile. If the view is unresponsive, check that WebGL 2 and hardware acceleration are available. A keyboard and mouse are required for full control.
+
+## Distribution
+
+To host the checked-in game, serve the root `index.html` alone on a static HTTP or HTTPS site. Its compressed assets are embedded in the page. It includes the credits and license notices.
+
+Rebuilding also produces a multi-file release in `web/` and a `Breakwater-Web.zip` archive for hosting. Extract the ZIP with its index at the site root. Serve WebAssembly as `application/wasm` and the game pack as `application/octet-stream`. HTTP compression helps on slower connections. The game runs locally in the browser with no backend or third-party network calls.
+
+## Development and checks
+
+Open [game/project.godot](game/project.godot) with Godot 4.8. All game assets are local. To rebuild, install the matching official export templates in Godot and Python 3. Use the standard Godot executable on your path or supply its location with `--godot`. The web preset uses single-threaded WebAssembly and WebGL 2.
+
+From the repository root, run
+
+```powershell
+python build.py
+python serve.py --open
+```
+
+The build imports assets, runs the mission, grenade and rifle tests, exports the web build, packages it and checks the embedded data against the exported files. Use `python build.py --test-only` to run the engine checks without exporting. After changing the game, rebuild and commit the updated root `index.html` along with the source. Generated multi-file releases are ignored by Git. The server prefers the multi-file build when available. Use `python serve.py --portable --open` to test the single-file edition explicitly.
+
+This is a single original mission. Multiplayer, a campaign, touch controls and cross-device performance testing are outside this build. See [the playtest and visual assessment](CHECKS.md) for the verification scope and known limitations.
+
+[Assets and attribution](web/Credits.txt) · [Godot and third-party licenses](web/Engine-licenses.txt) · [Godot license](https://godotengine.org/license/) · [Poly Haven CC0 terms](https://polyhaven.com/license)

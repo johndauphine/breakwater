@@ -1,0 +1,23 @@
+* text=auto
+*.gd text eol=lf
+*.gdshader text eol=lf
+*.tscn text eol=lf
+*.godot text eol=lf
+*.uid text eol=lf
+*.import text eol=lf
+*.gltf text eol=lf
+*.cfg text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.cmd text eol=crlf
+*.bin binary
+*.res binary
+*.scn binary
+*.hdr binary
+*.wav binary
+*.ttf binary
+*.png binary
+*.jpg binary
+/index.html binary

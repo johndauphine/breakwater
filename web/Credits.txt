@@ -1,0 +1,316 @@
+BREAKWATER
+
+Engine
+Godot 4.8, MIT license. See https://godotengine.org/license/ and Engine-licenses.txt for attribution and third-party notices.
+
+Environment
+The following photoscanned assets and HDR panoramas in the project are free public-domain (CC0) assets from Poly Haven. Some are retained as source alternatives. Asset sizes and topology have been adapted for real-time browser rendering.
+https://polyhaven.com/license
+
+Barrel_01 by Jorge Camacho
+https://polyhaven.com/a/Barrel_01
+
+Barrel 03 by Serhii Khromov
+https://polyhaven.com/a/barrel_03
+
+Coast Rocks 03 by Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/coast_rocks_03
+
+Coastal Cliff 02 by Rob Tuytel
+https://polyhaven.com/a/coastal_cliff_02
+
+Coastal Cliff 04 by Rob Tuytel, Rico Cilliers
+https://polyhaven.com/a/coastal_cliff_04
+
+Concrete Road Barrier 02 by Amal Kumar
+https://polyhaven.com/a/concrete_road_barrier_02
+
+Exterior Aircon Unit by Monsta3D
+https://polyhaven.com/a/exterior_aircon_unit
+
+Fire Hydrant by Gonçalo Felício
+https://polyhaven.com/a/fire_hydrant
+
+Flood Lights by James Ray Cock
+https://polyhaven.com/a/flood_lights
+
+Grass Medium 02 by Rico Cilliers
+https://polyhaven.com/a/grass_medium_02
+
+Industrial Caged Sconce by Ulan Cabanilla
+https://polyhaven.com/a/industrial_caged_sconce
+
+Metal Jerrycan Green by Ulan Cabanilla
+https://polyhaven.com/a/metal_jerrycan_green
+
+Metal Toolbox by Mateusz Sadek
+https://polyhaven.com/a/metal_toolbox
+
+Metal Trash Can by GurJas Studios
+https://polyhaven.com/a/metal_trash_can
+
+Old Military Compressor by Brian Speight
+https://polyhaven.com/a/old_military_compressor
+
+Old Military Crate by Jack Mavar
+https://polyhaven.com/a/old_military_crate
+
+Old Tyre by MP
+https://polyhaven.com/a/old_tyre
+
+Portable Generator by James Ray Cock
+https://polyhaven.com/a/portable_generator
+
+Portable Searchlight by Elijah Cragg
+https://polyhaven.com/a/portable_searchlight
+
+Power Box 01 by Rico Cilliers, Yann Kervran
+https://polyhaven.com/a/power_box_01
+
+Rock 09 by Jenelle van Heerden
+https://polyhaven.com/a/rock_09
+
+Rock Moss Set 01 by Kless Gyzen
+https://polyhaven.com/a/rock_moss_set_01
+
+Shrub 02 by Rico Cilliers
+https://polyhaven.com/a/shrub_02
+
+Utility Box 02 by James Ray Cock
+https://polyhaven.com/a/utility_box_02
+
+Wooden Crate 02 by James Ray Cock, Jurita Burger
+https://polyhaven.com/a/wooden_crate_02
+
+Wooden Military Crate by Prabhjinder Singh
+https://polyhaven.com/a/wooden_military_crate
+
+Asphalt 04 by Jenelle van Heerden, Sergej Majboroda
+https://polyhaven.com/a/asphalt_04
+
+Concrete Wall 007 by Dario Barresi, Rico Cilliers, Charlotte Baglioni
+https://polyhaven.com/a/concrete_wall_007
+
+Concrete Wall 009 by Charlotte Baglioni
+https://polyhaven.com/a/concrete_wall_009
+
+Container Side by Dimitrios Savva
+https://polyhaven.com/a/container_side
+
+Metal Plate by Rob Tuytel
+https://polyhaven.com/a/metal_plate
+
+Rusty Painted Metal by Amal Kumar
+https://polyhaven.com/a/rusty_painted_metal
+
+Evening Road 01 (Pure Sky) by Jarod Guest, Sergej Majboroda
+https://polyhaven.com/a/evening_road_01_puresky
+
+Industrial Sunset 02 (Pure Sky) by Jarod Guest, Sergej Majboroda
+https://polyhaven.com/a/industrial_sunset_02_puresky
+
+Kloppenheim 06 (Pure Sky) by Greg Zaal, Jarod Guest
+https://polyhaven.com/a/kloppenheim_06_puresky
+
+Wasteland Clouds (Pure Sky) by Jarod Guest, Sergej Majboroda
+https://polyhaven.com/a/wasteland_clouds_puresky
+
+Characters
+The unrigged Special Forces Soldier by Mint is released as CC0 and described by its creator as AI-generated. The game adds a 15-joint skinned rig, tactical equipment, a weapon, and motion.
+https://mint.gg/free-3d-models/special-forces-soldier
+https://creativecommons.org/publicdomain/zero/1.0/
+
+The VX-4, level architecture, set dressing, shaders, procedural animation, UI, mission code, sound effects and musical sting were made for this project.
+
+Type
+Barlow Condensed and IBM Plex Mono, SIL Open Font License.
+
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+

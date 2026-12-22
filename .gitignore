@@ -5,6 +5,8 @@ __pycache__/
 web/index.*
 /Breakwater-Web.zip
 /Breakwater.html
+/Breakwater.bundle
+/_site/
 game/.godot/
 game/**/.review/
 checks/*.log

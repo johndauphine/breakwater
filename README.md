@@ -1,5 +1,7 @@
 # BREAKWATER
 
+**[Play Breakwater in your browser](https://johndauphine.github.io/breakwater/)** · Desktop keyboard and mouse · No installation required
+
 A single-player tactical FPS built for desktop browsers in Godot 4.8. The mission takes place on a fictional North Atlantic radar pier. You have one VX-4 carbine, two fragmentation grenades and a three-stage objective.
 
 ![High setting in-engine view, HUD hidden](Breakwater-preview.png)
@@ -35,6 +37,8 @@ Shots to the helmet are lethal. Red fuel drums explode once. Solid cover limits 
 Choose **High** for the sharpest picture, **Balanced** for the default settings, or **Performance** to lower rendering cost. The game remembers options in the current browser profile. If the view is unresponsive, check that WebGL 2 and hardware acceleration are available. A keyboard and mouse are required for full control.
 
 ## Distribution
+
+The [Pages workflow](.github/workflows/pages.yml) publishes the game automatically after a new release is pushed to `main`. It checks the embedded release, splits the engine and game assets into cacheable compressed downloads and adds a share preview. To preview the same site locally, run `python publish_pages.py` followed by `python -m http.server 8080 --bind 127.0.0.1 --directory _site`. Open [the preview](http://127.0.0.1:8080/).
 
 To host the checked-in game, serve the root `index.html` alone on a static HTTP or HTTPS site. Its compressed assets are embedded in the page. It includes the credits and license notices.
 

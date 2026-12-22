@@ -26,6 +26,10 @@ var score=0
 var uplink=0.
 var difficulty=1
 var quality=1
+var quality_names=["Performance","Balanced","High"]
+var desktop
+var native_windows=false
+var prefs_file="user://preferences.cfg"
 var muted=false
 var active_time=0.
 var timer=0.
@@ -44,6 +48,13 @@ var lock_check=0.
 var _scened=false
 
 func _ready():
+    native_windows=OS.has_feature("windows") and not OS.has_feature("web") and DisplayServer.get_name()!="headless"
+    if native_windows:
+        prefs_file="user://desktop.cfg"
+        if RenderingServer.get_current_rendering_method()=="forward_plus":
+            desktop=load("res://desktop/graphics.gd").new()
+            quality_names.append("Ultra")
+            quality=desktop.default_quality()
     add_child(station)
     station.build()
     add_child(player)
@@ -60,6 +71,8 @@ func _ready():
         audio=load("res://sound/mix.gd").new()
         add_child(audio)
     fx.site(station)
+    if desktop:
+        desktop.prepare(station,fx,player)
     exit_light=station.light(EXIT+Vector3.UP*.35,Color("73ffc7"),5.,5.)
     exit_light.visible=false
     player.rifle.visible=false
@@ -84,14 +97,18 @@ func _ready():
         await RenderingServer.frame_post_draw
     _scened=true
     print("BREAKWATER READY")
+    if native_windows and OS.get_cmdline_user_args().has("--benchmark"):
+        var bench=load("res://desktop/benchmark.gd").new()
+        await bench.run(self)
+        return
     if OS.has_feature("web"):
         JavaScriptBridge.eval("if (typeof complete === 'function') complete()",true)
 
 func read_preferences():
     var cfg=ConfigFile.new()
-    if cfg.load("user://preferences.cfg")==OK:
+    if cfg.load(prefs_file)==OK:
         difficulty=clampi(cfg.get_value("options","skill",1),0,2)
-        quality=clampi(cfg.get_value("options","quality",1),0,2)
+        quality=clampi(cfg.get_value("options","quality",quality),0,quality_names.size()-1)
         muted=cfg.get_value("options","mute",false)
         player.sensitivity=clampf(cfg.get_value("options","sensitivity",.0023),.0008,.0044)
 func save_preferences():
@@ -100,11 +117,15 @@ func save_preferences():
     cfg.set_value("options","quality",quality)
     cfg.set_value("options","mute",muted)
     cfg.set_value("options","sensitivity",player.sensitivity)
-    cfg.save("user://preferences.cfg")
+    cfg.save(prefs_file)
 
 func set_quality(i:int):
+    i=clampi(i,0,quality_names.size()-1)
     quality=i
     var vp=get_viewport()
+    if desktop:
+        desktop.apply(vp,station,i)
+        return
     var actual=DisplayServer.window_get_size()
     var target=[960.,1380.,2080.][i]
     vp.scaling_3d_scale=clampf(target/maxf(1.,actual.x),.42,1.)
@@ -294,7 +315,10 @@ func toggle(id:String):
             return
         "difficulty":
             if state!="paused":difficulty=(difficulty+1)%3
-        "graphics":set_quality((quality+1)%3)
+        "graphics":set_quality((quality+1)%quality_names.size())
+        "quit":
+            if native_windows:get_tree().quit()
+            return
         "volume":
             muted=not muted
             AudioServer.set_bus_mute(0,muted)
@@ -309,7 +333,7 @@ func toggle(id:String):
             exit_light.visible=false
             change("menu")
         "full":
-            if DisplayServer.window_get_mode()==DisplayServer.WINDOW_MODE_FULLSCREEN:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+            if DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
             else:DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
     save_preferences()
     sound("confirm")
@@ -317,6 +341,9 @@ func toggle(id:String):
 func _input(e):
     if not _scened:return
     if e is InputEventKey and e.pressed and not e.echo:
+        if native_windows and (e.keycode==KEY_F11 or (e.alt_pressed and e.keycode==KEY_ENTER)):
+            toggle("full")
+            return
         if e.keycode==KEY_F3:
             show_stats=not show_stats
             get_viewport().set_input_as_handled()

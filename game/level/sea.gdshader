@@ -13,4 +13,8 @@ void fragment(){
     ROUGHNESS=.19;
     ALBEDO=vec3(.014,.055,.062)*(.6+a.r)+.27*smoothstep(.72,.81,b.r*.6+a.r*.4);
     SPECULAR=.86;
+    if(!OUTPUT_IS_SRGB){
+        ROUGHNESS=.31;
+        SPECULAR=.46;
+    }
 }

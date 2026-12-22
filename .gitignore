@@ -7,6 +7,9 @@ web/index.*
 /Breakwater.html
 /Breakwater.bundle
 /_site/
+/windows/
+/Breakwater-Windows-*.zip
+game/export_credentials.cfg
 game/.godot/
 game/**/.review/
 checks/*.log

@@ -23,6 +23,7 @@ func _ready():
     lens.show_behind_parent=true
     lens.material=ShaderMaterial.new()
     lens.material.shader=preload("res://ui/lens.gdshader")
+    lens.material.set_shader_parameter("desktop",game.desktop!=null)
     add_child(lens)
     p=game.player
 func hover():
@@ -55,7 +56,7 @@ func _draw():
     if live:_live()
     else:_screen()
     if game.show_stats:
-        word(Vector2(w*.5,h-21),"%d FPS     %s"%[Engine.get_frames_per_second(),["PERFORMANCE","BALANCED","HIGH"][game.quality]],16,PALE,MONO,1)
+        word(Vector2(w*.5,h-21),"%d FPS     %s"%[Engine.get_frames_per_second(),game.quality_names[game.quality].to_upper()],16,PALE,MONO,1)
     mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if hover()!="" else Control.CURSOR_ARROW
 
 func _symbol(at:Vector2,s:float,c:Color):
@@ -93,10 +94,13 @@ func _screen():
     if not menu:_option("menu",Rect2(x+371,ry,208,72),"RETURN TO TITLE","",true)
     var row_y=h-214
     if menu:_option("difficulty",Rect2(x,row_y,211,66),"DIFFICULTY",["Recruit","Regular","Veteran"][game.difficulty])
-    _option("graphics",Rect2(x+(223 if menu else 0),row_y,204,66),"GRAPHICS",["Performance","Balanced","High"][game.quality])
+    _option("graphics",Rect2(x+(223 if menu else 0),row_y,204,66),"GRAPHICS",game.quality_names[game.quality])
     _option("sensitivity",Rect2(x+(439 if menu else 216),row_y,212,66),"MOUSE SPEED","%d  /  8"%(1+roundi((p.sensitivity-.0008)/.0005)))
     _option("volume",Rect2(x+(663 if menu else 440),row_y,150,66),"SOUND","Off" if game.muted else "On")
-    _option("full",Rect2(w-x-177,47.,177.,54.),"FULLSCREEN","",true)
+    var fs=DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN,DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+    if game.native_windows:
+        _option("quit",Rect2(w-x-114,47.,114.,54.),"QUIT","",true)
+    _option("full",Rect2(w-x-177-(125 if game.native_windows else 0),47.,177.,54.),"WINDOWED" if fs else "FULLSCREEN","",true)
     rect(x,h-106,w-2*x,1,Color(1,1,1,.32))
     var items=[["WASD","Move"],["SHIFT","Sprint"],["C","Slide / Crouch"],["SPACE","Jump"],["LMB","Fire"],["RMB","Aim"],["R","Reload"],["G","Frag"],["E","Interact"],["P","Pause"]]
     var dx=x

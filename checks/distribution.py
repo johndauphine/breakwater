@@ -18,6 +18,10 @@ for item in ['index.wasm','index.pck']:
     b=page.index('</script>',a)
     raw=decompress(b64decode(page[a:b],validate=True))
     assert raw==(web/item).read_bytes()
+    if item=='index.pck':
+        assert all(b'desktop/'+name not in raw for name in (
+            b'graphics.gdc',b'benchmark.gdc',b'textures/',b'bounce.res',b'windows.gdshader'
+        )), 'Windows content in Web pack'
     print('PASS portable',item,len(raw),'bytes verified')
 assert 'return readEmbeddedFile(file).then' in page
 assert 'return fetch(file).then' not in page

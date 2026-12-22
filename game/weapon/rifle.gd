@@ -2,7 +2,7 @@ extends Node3D
 ## VX-4 viewmodel. Mesh space is in metres; a uniform close-range layer keeps
 ## the weapon inside the bounds of the player's collision capsule.
 const CLOSE := 0.385
-const HIP := Vector3(0.136, -0.092, -0.318)
+const HIP := Vector3(0.136, -0.102, -0.318)
 const SIGHT := Vector3(0, 0, -0.224)
 const LEADING_GRIP := Vector3(0.0,-0.071,-0.222)
 const LEADING_WRIST := Vector3(-0.054,-0.027,0.061)

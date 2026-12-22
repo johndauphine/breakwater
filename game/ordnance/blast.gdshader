@@ -21,5 +21,6 @@ void fragment(){
     vec3 warm=mix(vec3(.95,.21,.035),vec3(1.,.83,.28),smoothstep(.22,.78,fire));
     vec3 hot=mix(warm,vec3(1.,1.,.91),smoothstep(.59,.96,fire));
     ALBEDO=mix(cool,hot,smoothstep(.03,.43,fire));
+    if(!OUTPUT_IS_SRGB)ALBEDO=ALBEDO*ALBEDO*(.8+6.*smoothstep(.08,.95,fire));
     ALPHA=smoothstep(-.06,.41,thick)*smoothstep(.0,.17,kernel)*(1.-smoothstep(.53,1.91,age))*.84;
 }

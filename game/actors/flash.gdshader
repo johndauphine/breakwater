@@ -10,11 +10,17 @@ void vertex() {
 void fragment() {
 	vec2 p = UV*2.0-1.0;
 	float r = length(p);
-	float a = atan(p.y,p.x)+TIME*17.;
+	float a = atan(p.y,p.x + 0.000001)+TIME*17.;
 	float irregular = sin(a*6.0)*0.31+sin(a*13.0+1.21)*0.16+sin(a*31.0)*0.12;
 	float plume = 1.-smoothstep(.01,.44,r*(1.1+irregular));
 	float glow = pow(max(1.-r,0.), 3.1);
 	float hotspot = 1.-smoothstep(.01,.16,r);
-	ALBEDO = vec3(1.0,0.42,0.054) * (glow*.65+plume) + vec3(1.0,1.0,.74) * hotspot;
+	if (OUTPUT_IS_SRGB) {
+		ALBEDO = vec3(1.0,0.42,0.054) * (glow*.65+plume) + vec3(1.0,1.0,.74) * hotspot;
+	} else {
+		// Only the hot core and jets should cross the HDR bloom threshold.
+		ALBEDO = vec3(1.0,.31,.038) * (glow*.64+plume*2.25)
+			+ vec3(8.4,6.3,3.1) * hotspot;
+	}
 	ALPHA = clamp(glow + plume + hotspot, 0.,1.);
 }

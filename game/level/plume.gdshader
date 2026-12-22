@@ -38,5 +38,11 @@ void fragment(){
         ALBEDO=hue*(.53+n.r*.88);
         ALPHA=opacity*shape*smoothstep(.18,.72,n.r*.63+n.g*.37+shape*.21)*.82;
     }
+    if(!OUTPUT_IS_SRGB){
+        // The desktop canvas receives linear HDR, including fire above white.
+        ALBEDO=pow(max(ALBEDO,vec3(0.)),vec3(2.2));
+        if(mode==1)ALBEDO*=vec3(4.6,2.31,.91);
+        if(mode==2)ALBEDO*=1.33;
+    }
 }
 

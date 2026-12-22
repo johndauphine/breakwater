@@ -83,6 +83,9 @@ void fragment() {
 		vec3 bounce = vec3(0.055,0.078,0.103) * rim * rim * (metal ? 1.0 : 0.22);
 		EMISSION = (ALBEDO * (metal ? 0.23 : 0.167) + bounce) * UV.y;
 		roughness += 0.059;
+	} else {
+		float rim = 1.0-clamp(dot(NORMAL,VIEW),0.,1.);
+		EMISSION = (ALBEDO*vec3(.12,.15,.18) + vec3(.015,.023,.032)*rim*rim)*UV.y;
 	}
 	METALLIC = metalness;
 	// Broaden specular highlights on curved bevels below the pixel footprint.

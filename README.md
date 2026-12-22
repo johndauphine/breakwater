@@ -17,6 +17,16 @@ The root [index.html](index.html) contains the complete game, including the engi
 
 The included server binds only to the local loopback interface. Run `python serve.py --port 8733 --open` to use a different port. The server exposes only the game files.
 
+## Optional Windows edition
+
+Download the [Windows x64 ZIP for Intel and AMD](https://github.com/johndauphine/breakwater/releases/latest/download/Breakwater-Windows-x64.zip) or the [Windows ARM64 ZIP for Snapdragon](https://github.com/johndauphine/breakwater/releases/latest/download/Breakwater-Windows-arm64.zip). **Extract the entire ZIP** and run **Breakwater.exe** with `Breakwater.pck` beside it. The game runs offline. The executables are unsigned, so Windows may show an unknown publisher warning.
+
+For the highest fidelity, select **Ultra** under Graphics on the title or pause screen. Press **F11** or **Alt+Enter** to toggle fullscreen and **F3** to see your frame rate. If aiming feels sluggish, try High, then Balanced. If the normal launch fails, try `OpenGL Compatibility.cmd` in the extracted folder. Compatibility mode uses the lighter renderer and has three quality options.
+
+Windows runs the same mission, controls, enemy AI and weapon code as the browser. Godot's Forward+ renderer adds 4K asphalt, 2K painted metal, reflective windows and extra pier detail. High and Ultra use temporal anti-aliasing, volumetric fog, screen-space indirect lighting and reflections. Ultra adds two-bounce VoxelGI and an 8192-pixel directional shadow atlas. Windows defaults to Direct3D 12 and stores preferences separately from the browser.
+
+![Windows Ultra in-engine view of the pier with the HUD hidden](Breakwater-Windows.png)
+
 ## Controls
 
 | Action | Input |
@@ -34,7 +44,7 @@ The included server binds only to the local loopback interface. Run `python serv
 
 Shots to the helmet are lethal. Red fuel drums explode once. Solid cover limits blast damage. Take cover for several seconds to regain health. Walk past fallen guards to recover ammunition once the reserve has room for a magazine. The relay restores health and ammunition reserves. Your own explosions hurt you but leave at least one health point.
 
-Choose **High** for the sharpest picture, **Balanced** for the default settings, or **Performance** to lower rendering cost. The game remembers options in the current browser profile. If the view is unresponsive, check that WebGL 2 and hardware acceleration are available. A keyboard and mouse are required for full control.
+In a browser choose **High** for the sharpest picture, **Balanced** for the default settings, or **Performance** to lower rendering cost. The game remembers options in the current browser profile. If the view is unresponsive, check that WebGL 2 and hardware acceleration are available. A keyboard and mouse are required for full control.
 
 ## Distribution
 
@@ -56,6 +66,12 @@ python serve.py --open
 ```
 
 The build imports assets, runs the mission, grenade and rifle tests, exports the web build, packages it and checks the embedded data against the exported files. Use `python build.py --test-only` to run the engine checks without exporting. After changing the game, rebuild and commit the updated root `index.html` along with the source. Generated multi-file releases are ignored by Git. The server prefers the multi-file build when available. Use `python serve.py --portable --open` to test the single-file edition explicitly.
+
+### Building Windows
+
+Web stays the default target. Use `python build.py --target windows` for the two native executables and their ZIP files, or `python build.py --target all` to build and validate all three exports. The Windows presets use the official release templates for x86_64 and ARM64. The script places the runnable folders in `windows/x64` and `windows/arm64`. Windows graphics resources reside in `game/desktop` and are excluded from the Web export. The first texture import can take a few minutes.
+
+The Ultra lighting data is checked in. After changing the static pier geometry, regenerate it on a GPU with `godot --path game --rendering-method forward_plus --script ../checks/bake_station.gd` and rebuild. To profile a Windows package, open PowerShell in its extracted folder and run `.\Breakwater.exe '--' --benchmark`. This cycles the supported graphics settings, fires and aims in a short encounter, writes frame times to `%APPDATA%\Godot\app_userdata\BREAKWATER\logs\godot.log` and exits. The benchmark leaves saved options intact.
 
 This is a single original mission. Multiplayer, a campaign, touch controls and cross-device performance testing are outside this build. See [the playtest and visual assessment](CHECKS.md) for the verification scope and known limitations.
 

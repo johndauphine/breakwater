@@ -86,6 +86,10 @@ void fragment(){
         heated=mix(vec3(1.,.29,.041),vec3(1.,.74,.36),smoothstep(.58,1.42,heat))*heat;
         rough=mix(clamp(orm.g*.85+.04,.56,.85),.33,damp);
         rough=mix(rough,.151+grit.g*.076,water);
+        if(!OUTPUT_IS_SRGB) {
+            // Broaden the low sun's glint on wet asphalt.
+            rough=max(rough,.188+grit.g*.071);
+        }
         nscale=mix(1.42,.055,water);
         normal_map.xy+=(texture(noise_tex,p.xz*.35+TIME*vec2(-.008,.001)).rg-.5)*.22*water;
     }else if(kind==2 || kind==3){
@@ -108,7 +112,7 @@ void fragment(){
         col*=.8+.4*macro.r;
         rough=clamp(orm.g*.83,.29,.72);
     }
-    SPECULAR=kind==1?.33:.39;
+    SPECULAR=kind==1?(OUTPUT_IS_SRGB?.33:.3):.39;
     EMISSION=heated;
     ALBEDO=col;
     ROUGHNESS=rough;
